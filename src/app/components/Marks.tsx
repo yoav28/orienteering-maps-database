@@ -164,7 +164,7 @@ export default function Marks({country, from, to, limit, source, name}: MarksPro
 			chunkDelay={25}
 			removeOutsideVisibleBounds
 			showCoverageOnHover={false}
-			spiderfyOnMaxZoom={false}
+			spiderfyOnMaxZoom
 			animate={false}
 			animateAddingMarkers={false}
 		>
