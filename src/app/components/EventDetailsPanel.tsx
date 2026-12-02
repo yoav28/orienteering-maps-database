@@ -139,6 +139,7 @@ export default function EventDetailsPanel({events, selectedEventId, onClose}: Ev
 	return <aside className="event-details-panel" role="complementary" aria-label="Event details panel">
 		<div className="event-details-header">
 			<div>
+				<span className="event-source-label">{selectedPreview.source}</span>
 				<h3>{selectedPreview.name || `Event ${selectedPreview.id}`}</h3>
 				<p>{selectedPreview.date} · {selectedPreview.country}</p>
 			</div>

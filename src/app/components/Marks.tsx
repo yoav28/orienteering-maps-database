@@ -158,6 +158,10 @@ export default function Marks({country, from, to, limit, source, name}: MarksPro
 	}
 
 	return <>
+		<div className="map-location-tag" aria-live="polite">
+			<strong>{country === "all" ? "All countries" : country}</strong>
+			<span>{events.length.toLocaleString()} {events.length === 1 ? "map or event" : "maps and events"}</span>
+		</div>
 		<MarkerClusterGroup
 			chunkedLoading
 			chunkInterval={120}

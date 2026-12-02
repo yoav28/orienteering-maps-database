@@ -6,6 +6,7 @@ import {Filters} from '@/app/components/Filters';
 import {Map as LeafletMap} from 'leaflet';
 import {FilterState} from '@/app/types';
 import Map from "@/app/components/Map";
+import {useTheme} from '@/app/context/ThemeContext';
 import "../styles/skeleton.scss";
 import "../styles/filters.scss";
 import "../styles/popup.scss";
@@ -20,6 +21,7 @@ const daysBack = (days: number) => {
 
 
 export default function MapWrapper() {
+	const {theme, toggleTheme} = useTheme();
 	const today = new Date().toISOString().split('T')[0];
 	const [center, setCenter] = useState<[number, number] | null>(null);
 	const [isSidebarOpen, setisSidebarOpen] = useState(false);
@@ -138,18 +140,29 @@ export default function MapWrapper() {
 		return <Skeleton/>;
 
 
-	return <div className="container">
-		<button className="filter-toggle-button" onClick={() => setisSidebarOpen(!isSidebarOpen)} aria-expanded={isSidebarOpen} aria-controls="filter-sidebar">
-			Filters
-		</button>
-
-		<Filters filter={filter} setFilter={setFilter}/>
-
-		<div id="filter-sidebar" className={`filter-sidebar ${isSidebarOpen ? 'open' : ''}`} role="dialog" aria-modal="true">
-			<button className="close-sidebar-button" onClick={() => setisSidebarOpen(false)} aria-label="Close sidebar">&times;</button>
-			<Filters filter={filter} setFilter={setFilter}/>
+	return <div className="app-shell">
+		<header className="topbar">
+			<div className="brand">
+				<div className="brand-mark" aria-hidden="true">
+					<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17"/><path d="m15 7-5.5 7.5 7.5-2.5z"/></svg>
+				</div>
+				<div><div className="brand-name">Orienteering Maps Database</div><div className="brand-caption">Explore maps · Find events</div></div>
+			</div>
+			<button onClick={toggleTheme} className="theme-toggle-button" aria-label={theme === 'light' ? "Switch to dark mode" : "Switch to light mode"} title={theme === 'light' ? "Dark mode" : "Light mode"}>
+				{theme === 'light' ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.2 8.2 0 0 1 8.6 3.8 8.2 8.2 0 1 0 20.2 15.4Z"/></svg> : <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>}
+			</button>
+		</header>
+		<section className="workspace-head" aria-label="Map workspace">
+			<div className="heading"><h1>Explore maps</h1></div>
+			<span className="record-note">Select an event on the map to view details</span>
+			<button className="filter-toggle-button" onClick={() => setisSidebarOpen(true)} aria-expanded={isSidebarOpen} aria-controls="filter-panel">
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10m-7 6h4"/></svg>Filters
+			</button>
+		</section>
+		<Filters filter={filter} setFilter={setFilter} mobileOpen={isSidebarOpen} onClose={() => setisSidebarOpen(false)}/>
+		<button className={`filter-scrim ${isSidebarOpen ? 'open' : ''}`} onClick={() => setisSidebarOpen(false)} aria-label="Close filters" tabIndex={isSidebarOpen ? 0 : -1}/>
+		<div className="map-container">
+			<Map center={center} filter={filter} map={map} setMap={setMap}/>
 		</div>
-
-		<Map center={center} filter={filter} map={map} setMap={setMap}/>
 	</div>
 }

@@ -1,18 +1,55 @@
 :root {
-  --background-light: #ffffff;
-  --foreground-light: #171717;
-  --background-dark: #0a0a0a;
-  --foreground-dark: #ededed;
+  --background-light: #f8faf9;
+  --foreground-light: #17211e;
+  --background-dark: #101715;
+  --foreground-dark: #edf3ef;
+  --surface-light: #ffffff;
+  --surface-dark: #18211e;
+  --muted-light: #63716c;
+  --muted-dark: #aab8b1;
+  --line-light: #dfe6e2;
+  --line-dark: #34413b;
+  --soft-light: #eef3f0;
+  --soft-dark: #222e29;
+  --teal-light: #087c70;
+  --teal-dark: #55b9a9;
+  --map-water-light: #c9dfe0;
+  --map-water-dark: #1c4245;
+  --background: var(--background-light);
+  --foreground: var(--foreground-light);
+  --surface: var(--surface-light);
+  --muted: var(--muted-light);
+  --line: var(--line-light);
+  --soft: var(--soft-light);
+  --teal: var(--teal-light);
+  --teal-ink: #ffffff;
+  --map-water: var(--map-water-light);
 }
 
 body[data-theme='light'] {
+	color-scheme: light;
   --background: var(--background-light);
   --foreground: var(--foreground-light);
+  --surface: var(--surface-light);
+  --muted: var(--muted-light);
+  --line: var(--line-light);
+  --soft: var(--soft-light);
+  --teal: var(--teal-light);
+	--teal-ink: #ffffff;
+  --map-water: var(--map-water-light);
 }
 
 body[data-theme='dark'] {
+	color-scheme: dark;
   --background: var(--background-dark);
   --foreground: var(--foreground-dark);
+  --surface: var(--surface-dark);
+  --muted: var(--muted-dark);
+  --line: var(--line-dark);
+  --soft: var(--soft-dark);
+  --teal: var(--teal-dark);
+	--teal-ink: #10201c;
+  --map-water: var(--map-water-dark);
 }
 
 html,
@@ -24,9 +61,20 @@ body {
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
 }
 
 * {
