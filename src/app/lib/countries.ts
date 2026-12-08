@@ -82,5 +82,5 @@ export const displayCountry = (country: string) => {
         "Antigua and Barbuda": "Antigua",
     }
 
-    return `${emoji ? emoji + ' ' : ''}${shortCountryNames[country] || country}`;
+    return `${shortCountryNames[country] || country}${emoji ? ' ' + emoji : ''}`;
 }
