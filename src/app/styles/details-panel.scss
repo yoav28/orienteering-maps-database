@@ -112,6 +112,11 @@
 			border-color: var(--teal);
 			background: var(--teal);
 			color: var(--teal-ink);
+
+			&:hover:not(:disabled) {
+				border-color: var(--teal-hover);
+				background: var(--teal-hover);
+			}
 		}
 
 		&:disabled {

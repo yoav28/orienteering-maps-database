@@ -101,6 +101,11 @@
 	stroke-width: 1.7;
 }
 
+.theme-toggle-button .moon-icon {
+	fill: currentColor;
+	stroke: none;
+}
+
 .workspace-head {
 	min-height: var(--summary-height);
 	flex: none;
@@ -123,11 +128,6 @@
 	font-size: 21px;
 	font-weight: 500;
 	letter-spacing: -.035em;
-}
-
-.record-note {
-	color: var(--muted);
-	font-size: 11px;
 }
 
 .map-container {
@@ -198,8 +198,7 @@
 		padding: 0 14px;
 	}
 
-	.brand-caption,
-	.record-note {
+	.brand-caption {
 		display: none;
 	}
 

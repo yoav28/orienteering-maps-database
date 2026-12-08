@@ -13,6 +13,8 @@
   --soft-dark: #222e29;
   --teal-light: #087c70;
   --teal-dark: #55b9a9;
+  --teal-hover-light: #06635a;
+  --teal-hover-dark: #7dcec0;
   --map-water-light: #c9dfe0;
   --map-water-dark: #1c4245;
   --background: var(--background-light);
@@ -22,6 +24,7 @@
   --line: var(--line-light);
   --soft: var(--soft-light);
   --teal: var(--teal-light);
+  --teal-hover: var(--teal-hover-light);
   --teal-ink: #ffffff;
   --map-water: var(--map-water-light);
 }
@@ -35,6 +38,7 @@ body[data-theme='light'] {
   --line: var(--line-light);
   --soft: var(--soft-light);
   --teal: var(--teal-light);
+  --teal-hover: var(--teal-hover-light);
 	--teal-ink: #ffffff;
   --map-water: var(--map-water-light);
 }
@@ -48,6 +52,7 @@ body[data-theme='dark'] {
   --line: var(--line-dark);
   --soft: var(--soft-dark);
   --teal: var(--teal-dark);
+  --teal-hover: var(--teal-hover-dark);
 	--teal-ink: #10201c;
   --map-water: var(--map-water-dark);
 }
@@ -72,9 +77,11 @@ select {
   font: inherit;
 }
 
-:focus-visible {
-  outline: 2px solid var(--teal);
-  outline-offset: 2px;
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
 }
 
 * {
