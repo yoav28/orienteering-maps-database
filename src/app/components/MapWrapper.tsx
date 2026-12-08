@@ -148,16 +148,15 @@ export default function MapWrapper() {
 				</div>
 				<div><div className="brand-name">Orienteering Maps Database</div><div className="brand-caption">Explore maps · Find events</div></div>
 			</div>
-			<button onClick={toggleTheme} className="theme-toggle-button" aria-label={theme === 'light' ? "Switch to dark mode" : "Switch to light mode"} title={theme === 'light' ? "Dark mode" : "Light mode"}>
-				{theme === 'light' ? <svg className="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg> : <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>}
-			</button>
+			<div className="top-actions">
+				<button className="filter-toggle-button" onClick={() => setisSidebarOpen(true)} aria-expanded={isSidebarOpen} aria-controls="filter-panel">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10m-7 6h4"/></svg>Filters
+				</button>
+				<button onClick={toggleTheme} className="theme-toggle-button" aria-label={theme === 'light' ? "Switch to dark mode" : "Switch to light mode"} title={theme === 'light' ? "Dark mode" : "Light mode"}>
+					{theme === 'light' ? <svg className="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg> : <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>}
+				</button>
+			</div>
 		</header>
-		<section className="workspace-head" aria-label="Map workspace">
-			<div className="heading"><h1>Explore maps</h1></div>
-			<button className="filter-toggle-button" onClick={() => setisSidebarOpen(true)} aria-expanded={isSidebarOpen} aria-controls="filter-panel">
-				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10m-7 6h4"/></svg>Filters
-			</button>
-		</section>
 		<Filters filter={filter} setFilter={setFilter} mobileOpen={isSidebarOpen} onClose={() => setisSidebarOpen(false)}/>
 		<button className={`filter-scrim ${isSidebarOpen ? 'open' : ''}`} onClick={() => setisSidebarOpen(false)} aria-label="Close filters" tabIndex={isSidebarOpen ? 0 : -1}/>
 		<div className="map-container">

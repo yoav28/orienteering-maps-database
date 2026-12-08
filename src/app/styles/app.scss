@@ -1,6 +1,5 @@
 .app-shell {
 	--topbar-height: 62px;
-	--summary-height: 52px;
 	--filters-height: 62px;
 	display: flex;
 	flex-direction: column;
@@ -106,30 +105,6 @@
 	stroke: none;
 }
 
-.workspace-head {
-	min-height: var(--summary-height);
-	flex: none;
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 16px;
-	padding: 8px 24px;
-	background: var(--background);
-}
-
-.heading {
-	display: flex;
-	align-items: baseline;
-	gap: 14px;
-}
-
-.heading h1 {
-	margin: 0;
-	font-size: 21px;
-	font-weight: 500;
-	letter-spacing: -.035em;
-}
-
 .map-container {
 	position: relative;
 	flex: 1;
@@ -189,7 +164,6 @@
 @media (max-width: 768px) {
 	.app-shell {
 		--topbar-height: 56px;
-		--summary-height: 48px;
 		--filters-height: 56px;
 		min-height: 360px;
 	}
@@ -216,18 +190,6 @@
 		width: 38px;
 		padding: 0;
 		font-size: 0;
-	}
-
-	.workspace-head {
-		padding: 7px 14px;
-	}
-
-	.heading {
-		gap: 0;
-	}
-
-	.heading h1 {
-		font-size: 18px;
 	}
 
 	.filter-toggle-button {
