@@ -65,7 +65,19 @@ export const displayCountry = (country: string) => {
         "South Africa": "🇿🇦",
         "Faroe Islands": "🇫🇴",
         "Andorra": "🇦🇩",
-        "Kazakhstan": "🇰🇿"
+        "Kazakhstan": "🇰🇿",
+        "Greece": "🇬🇷",
+        "Uruguay": "🇺🇾",
+        "Cyprus": "🇨🇾",
+        "Paraguay": "🇵🇾",
+        "Saint Lucia": "🇱🇨",
+        "Grenada": "🇬🇩",
+        "Martinique": "🇲🇶",
+        "Saint Vincent and the Grenadines": "🇻🇨",
+        "Barbados": "🇧🇧",
+        "New Caledonia": "🇳🇨",
+        "Guadeloupe": "🇬🇵",
+        "Trinidad and Tobago": "🇹🇹"
     };
     
     const emoji = emojis[country];
