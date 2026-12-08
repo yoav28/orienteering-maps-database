@@ -1,12 +1,13 @@
 "use client";
 
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useMemo, useState} from 'react';
 import {Skeleton} from '@/app/components/Skeleton';
 import {Filters} from '@/app/components/Filters';
 import {Map as LeafletMap} from 'leaflet';
 import {FilterState} from '@/app/types';
 import Map from "@/app/components/Map";
 import {useTheme} from '@/app/context/ThemeContext';
+import {filterFromParams, filterToParams} from '@/app/lib/filterParams';
 import "../styles/skeleton.scss";
 import "../styles/filters.scss";
 import "../styles/popup.scss";
@@ -26,15 +27,27 @@ export default function MapWrapper() {
 	const [center, setCenter] = useState<[number, number] | null>(null);
 	const [isSidebarOpen, setisSidebarOpen] = useState(false);
 	const [map, setMap] = useState<LeafletMap | null>(null);
-	const [filter, setFilter] = useState<FilterState>({
-		from: daysBack(365 * 5), // Default to 5 years back
+	const [hydrated, setHydrated] = useState(false);
+	const defaults = useMemo<FilterState>(() => ({
+		from: daysBack(365 * 5),
 		to: today,
 		mapStyle: "road",
 		country: null,
 		limit: 999999,
 		source: "all",
 		name: null
-	});
+	}), [today]);
+	const [filter, setFilter] = useState<FilterState>(defaults);
+
+	useEffect(() => {
+		setFilter(filterFromParams(defaults));
+		setHydrated(true);
+	}, [defaults]);
+
+	useEffect(() => {
+		if (!hydrated) return;
+		window.history.replaceState(null, "", filterToParams(filter, defaults));
+	}, [filter, defaults, hydrated]);
 
 	
 	useEffect(() => {
@@ -91,14 +104,14 @@ export default function MapWrapper() {
 
 				if (latitude !== null && longitude !== null) {
 					setCenter([latitude, longitude]);
-					setFilter((prev) => ({
+					setFilter((prev) => prev.country ? prev : ({
 						...prev,
 						country: country || "Sweden"
 					}));
 				} else {
 					console.log('Default center used: [50, 15]');
 					setCenter([50, 15]);
-					setFilter((prev) => ({
+					setFilter((prev) => prev.country ? prev : ({
 						...prev,
 						country: "Sweden"
 					}));
